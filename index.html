@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elton Supply — Catálogo 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0D0D0D;--surface:#161616;--card:#1C1C1C;--border:#2A2A2A;
+  --accent:#F0A500;--text:#F0EDE8;--muted:#6B6760;--green:#25D366;
+}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh}
+
+/* HEADER */
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.5rem;position:sticky;top:0;z-index:200}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.06em;color:var(--text);white-space:nowrap;text-decoration:none}
+.logo span{color:var(--accent)}
+.cart-btn{background:var(--accent);color:#000;font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;padding:9px 20px;border-radius:8px;border:none;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:background 0.2s;position:relative}
+.cart-btn:hover{background:#ffc02e}
+.cart-count{background:#000;color:var(--accent);border-radius:50%;width:20px;height:20px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:20px}
+
+/* HERO */
+.hero{background:var(--surface);border-bottom:1px solid var(--border);padding:4rem 1.5rem 3rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 100%,rgba(240,165,0,0.08),transparent);pointer-events:none}
+.hero-eyebrow{display:inline-block;border:1px solid rgba(240,165,0,0.4);color:var(--accent);font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:1rem}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,9vw,88px);letter-spacing:0.04em;line-height:0.95;position:relative}
+.hero h1 em{color:var(--accent);font-style:normal;display:block}
+.hero-sub{font-size:14px;color:var(--muted);margin-top:1rem;font-weight:300;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.6;position:relative}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:2.5rem;position:relative}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);letter-spacing:0.04em;display:block}
+.stat-label{font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase}
+
+/* CATALOG */
+.catalog-section{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:0.18em;color:var(--muted);text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:12px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:border-color 0.2s,transform 0.2s;animation:fadeUp 0.4s ease both}
+.card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.15s}.card:nth-child(4){animation-delay:.2s}.card:nth-child(5){animation-delay:.25s}.card:nth-child(6){animation-delay:.3s}.card:nth-child(7){animation-delay:.35s}.card:nth-child(8){animation-delay:.4s}.card:nth-child(9){animation-delay:.45s}.card:nth-child(10){animation-delay:.5s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.card.in-cart{border-color:var(--accent)}
+.card-img-wrap{overflow:hidden;height:190px}
+.card-img{width:100%;height:190px;object-fit:cover;display:block;background:#222;transition:transform 0.4s}
+.card:hover .card-img{transform:scale(1.04)}
+.card-body{padding:14px}
+.card-tag{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.card-name{font-size:15px;font-weight:500;color:var(--text);line-height:1.3;margin-bottom:4px}
+.card-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.card-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:12px;gap:8px}
+.card-price{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.04em;color:var(--text);line-height:1;flex-shrink:0}
+.card-price sup{font-family:'Outfit',sans-serif;font-size:10px;font-weight:400;color:var(--muted);vertical-align:super;margin-right:2px}
+.card-price sub{font-family:'Outfit',sans-serif;font-size:10px;color:var(--muted);vertical-align:baseline}
+
+/* QTY CONTROLS */
+.qty-wrap{display:flex;align-items:center;gap:6px}
+.qty-btn{background:var(--border);border:none;color:var(--text);width:28px;height:28px;border-radius:6px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.15s;flex-shrink:0;font-family:'Outfit',sans-serif}
+.qty-btn:hover{background:var(--accent);color:#000}
+.qty-num{font-size:14px;font-weight:600;min-width:18px;text-align:center;color:var(--text)}
+.add-btn{background:var(--accent);border:none;color:#000;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;letter-spacing:0.04em;transition:all 0.15s;white-space:nowrap}
+.add-btn:hover{background:#ffc02e}
+.add-btn.added{background:#1a1a1a;border:1px solid var(--accent);color:var(--accent)}
+
+/* CART DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:300;opacity:0;pointer-events:none;transition:opacity 0.25s}
+.overlay.open{opacity:1;pointer-events:all}
+.drawer{position:fixed;top:0;right:0;height:100%;width:100%;max-width:420px;background:var(--surface);border-left:1px solid var(--border);z-index:400;transform:translateX(100%);transition:transform 0.3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.drawer-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.drawer-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.06em}
+.close-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);width:34px;height:34px;border-radius:8px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.close-btn:hover{border-color:var(--text);color:var(--text)}
+.drawer-items{flex:1;overflow-y:auto;padding:1rem 1.5rem}
+.drawer-items::-webkit-scrollbar{width:4px}.drawer-items::-webkit-scrollbar-track{background:transparent}.drawer-items::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* CART ITEM */
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cart-item:last-child{border-bottom:none}
+.cart-thumb{width:52px;height:52px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--card)}
+.cart-info{flex:1;min-width:0}
+.cart-name{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-unit-price{font-size:11px;color:var(--muted);margin-top:2px}
+.cart-controls{display:flex;align-items:center;gap:6px;margin-top:6px}
+.cart-qty-btn{background:var(--border);border:none;color:var(--text);width:24px;height:24px;border-radius:5px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.15s}
+.cart-qty-btn:hover{background:var(--accent);color:#000}
+.cart-qty{font-size:13px;font-weight:600;min-width:16px;text-align:center;color:var(--text)}
+.cart-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 4px;transition:color 0.15s;margin-left:4px}
+.cart-remove:hover{color:#ff4444}
+.cart-item-total{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--text);white-space:nowrap;letter-spacing:0.04em}
+
+/* DRAWER FOOTER */
+.drawer-footer{padding:1.2rem 1.5rem;border-top:1px solid var(--border);flex-shrink:0}
+.cart-summary{margin-bottom:1rem}
+.summary-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.summary-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:8px;border-top:1px solid var(--border);margin-top:8px}
+.summary-total span:first-child{font-size:14px;font-weight:500;color:var(--text)}
+.summary-total span:last-child{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--accent);letter-spacing:0.04em}
+.wa-order-btn{width:100%;background:var(--green);color:#fff;font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;padding:14px;border-radius:10px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity 0.2s;text-decoration:none}
+.wa-order-btn:hover{opacity:0.88}
+.wa-order-btn svg{width:20px;height:20px;flex-shrink:0}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--muted)}
+.cart-empty-icon{font-size:40px;margin-bottom:12px}
+.cart-empty p{font-size:14px;line-height:1.6}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--accent);color:#000;font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;padding:10px 20px;border-radius:20px;z-index:500;transition:transform 0.3s;white-space:nowrap;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.06em;display:block;margin-bottom:6px}
+.foot-logo span{color:var(--accent)}
+footer p{font-size:12px;color:var(--muted);line-height:1.7}
+footer a{color:var(--accent);text-decoration:none}
+
+@media(max-width:600px){
+  .hero{padding:2.5rem 1rem 2rem}.hero-stats{gap:1.5rem}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .catalog-section{padding:1.5rem 0.8rem 3rem}
+  .card-img-wrap,.card-img{height:140px}
+  .card-body{padding:10px}
+  .card-desc{display:none}
+  .card-name{font-size:13px}
+  .card-price{font-size:20px}
+  .drawer{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">EL<span>T</span>ON <span style="color:var(--muted);font-size:13px;font-family:'Outfit',sans-serif;font-weight:300;letter-spacing:0">Supply</span></a>
+    <button class="cart-btn" onclick="toggleCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Carrinho
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Catálogo Oficial 2025</div>
+  <h1>ELTON<em>SUPPLY</em></h1>
+  <p class="hero-sub">Adicione produtos ao carrinho e envie a sua encomenda directamente via WhatsApp.</p>
+  <div class="hero-stats">
+    <div><span class="stat-num">10</span><span class="stat-label">Produtos</span></div>
+    <div><span class="stat-num">24h</span><span class="stat-label">Resposta</span></div>
+    <div><span class="stat-num">MZN</span><span class="stat-label">Preços</span></div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog-section">
+  <div class="section-title">Produtos em Destaque</div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="foot-logo">EL<span>T</span>ON</span>
+  <p>Catálogo 2025 · Preços em Meticais (MT) sujeitos a alteração<br>
+  Encomendas: <a href="https://wa.me/258848752291">+258 84 875 2291</a> · Maputo, Moçambique</p>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="drawer-title">O MEU CARRINHO</span>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-footer" id="drawerFooter"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS = [
+  {id:1,name:"Cimento Portland 50kg",cat:"Construção",unit:"saco",price:850,desc:"Alta resistência para fundações, pilares e lajes.",img:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=70"},
+  {id:2,name:"Varão de Ferro 12mm",cat:"Construção",unit:"barra",price:320,desc:"Aço nervurado CA-50. Barras de 6 metros.",img:"https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&q=70"},
+  {id:3,name:"Martelo Carpinteiro 500g",cat:"Ferramentas",unit:"un.",price:350,desc:"Cabo ergonómico antiderrapante, cabeça de aço forjado.",img:"https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&q=70"},
+  {id:4,name:"Furadeira de Impacto 650W",cat:"Ferramentas",unit:"un.",price:3200,desc:"Velocidade variável, mandril 13mm. Inclui maleta e 5 brocas.",img:"https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?w=600&q=70"},
+  {id:5,name:"Cabo Elétrico 2,5mm",cat:"Elétrico",unit:"rolo",price:2400,desc:"Isolamento duplo PVC, rolo de 100m.",img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=70"},
+  {id:6,name:"Lâmpada LED 15W",cat:"Elétrico",unit:"un.",price:120,desc:"Luz branca fria 6500K, vida útil 25.000h.",img:"https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=600&q=70"},
+  {id:7,name:"Tinta Acrílica Branca 20L",cat:"Pintura",unit:"balde",price:1850,desc:"Acabamento fosco lavável, resistente a bolor.",img:"https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=600&q=70"},
+  {id:8,name:"Rolo de Lã 23cm",cat:"Pintura",unit:"un.",price:95,desc:"Pelo médio 12mm, cabo extensível incluso.",img:"https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=600&q=70"},
+  {id:9,name:"Capacete de Segurança",cat:"Segurança",unit:"un.",price:280,desc:"Polietileno de alta densidade, suspensão 4 pontos.",img:"https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=70"},
+  {id:10,name:"Luvas Anticorte Nível 5",cat:"Segurança",unit:"par",price:180,desc:"Fibra de aramida, palma revestida em latex.",img:"https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?w=600&q=70"},
+];
+
+let cart = {}; // {id: qty}
+
+function fmt(n){return n.toLocaleString('pt-MZ')}
+
+/* RENDER PRODUCTS */
+function renderProducts(){
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = PRODUCTS.map(p => {
+    const qty = cart[p.id] || 0;
+    const inCart = qty > 0;
+    return `
+    <div class="card${inCart?' in-cart':''}" id="card-${p.id}">
+      <div class="card-img-wrap"><img class="card-img" src="${p.img}" alt="${p.name}" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-tag">${p.cat}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-footer">
+          <div class="card-price"><sup>MT</sup>${fmt(p.price)}<sub>/${p.unit}</sub></div>
+          ${inCart ? `
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="changeQty(${p.id},-1)">−</button>
+            <span class="qty-num">${qty}</span>
+            <button class="qty-btn" onclick="changeQty(${p.id},1)">+</button>
+          </div>` : `
+          <button class="add-btn" onclick="addToCart(${p.id})">+ Adicionar</button>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ADD TO CART */
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  updateAll();
+  const p = PRODUCTS.find(x=>x.id===id);
+  showToast(`${p.name} adicionado ✓`);
+}
+
+function changeQty(id, delta){
+  cart[id] = (cart[id] || 0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  updateAll();
+}
+
+function removeFromCart(id){
+  delete cart[id];
+  updateAll();
+}
+
+function updateAll(){
+  renderProducts();
+  renderDrawer();
+  // count badge
+  const total = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cartCount').textContent = total;
+}
+
+/* RENDER DRAWER */
+function renderDrawer(){
+  const ids = Object.keys(cart).map(Number);
+  const itemsEl = document.getElementById('drawerItems');
+  const footerEl = document.getElementById('drawerFooter');
+
+  if(ids.length === 0){
+    itemsEl.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>O seu carrinho está vazio.<br>Adicione produtos do catálogo.</p></div>`;
+    footerEl.innerHTML = '';
+    return;
+  }
+
+  itemsEl.innerHTML = ids.map(id => {
+    const p = PRODUCTS.find(x=>x.id===id);
+    const qty = cart[id];
+    const total = p.price * qty;
+    return `
+    <div class="cart-item">
+      <img class="cart-thumb" src="${p.img}" alt="${p.name}">
+      <div class="cart-info">
+        <div class="cart-name">${p.name}</div>
+        <div class="cart-unit-price">MT ${fmt(p.price)} / ${p.unit}</div>
+        <div class="cart-controls">
+          <button class="cart-qty-btn" onclick="changeQty(${id},-1)">−</button>
+          <span class="cart-qty">${qty}</span>
+          <button class="cart-qty-btn" onclick="changeQty(${id},1)">+</button>
+          <button class="cart-remove" onclick="removeFromCart(${id})" title="Remover">🗑</button>
+        </div>
+      </div>
+      <div class="cart-item-total">MT ${fmt(total)}</div>
+    </div>`;
+  }).join('');
+
+  const subtotal = ids.reduce((acc,id)=>acc + PRODUCTS.find(x=>x.id===id).price * cart[id], 0);
+  const items = ids.reduce((acc,id)=>acc+cart[id],0);
+
+  footerEl.innerHTML = `
+    <div class="cart-summary">
+      <div class="summary-row"><span>${items} ${items===1?'item':'itens'}</span></div>
+      <div class="summary-total">
+        <span>Total</span>
+        <span>MT ${fmt(subtotal)}</span>
+      </div>
+    </div>
+    <a class="wa-order-btn" href="${buildWALink()}" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar Encomenda via WhatsApp
+    </a>`;
+}
+
+/* BUILD WHATSAPP MESSAGE */
+function buildWALink(){
+  const ids = Object.keys(cart).map(Number);
+  let msg = '🛒 *Encomenda — Elton Supply*\n\n';
+  ids.forEach(id => {
+    const p = PRODUCTS.find(x=>x.id===id);
+    const qty = cart[id];
+    msg += `• ${p.name}\n  Qtd: ${qty} ${p.unit} × MT ${fmt(p.price)} = MT ${fmt(p.price*qty)}\n\n`;
+  });
+  const total = ids.reduce((acc,id)=>acc + PRODUCTS.find(x=>x.id===id).price * cart[id], 0);
+  msg += `─────────────────\n*TOTAL: MT ${fmt(total)}*\n\nPor favor confirmem disponibilidade e prazo de entrega. Obrigado!`;
+  return `https://wa.me/258848752291?text=${encodeURIComponent(msg)}`;
+}
+
+/* CART TOGGLE */
+function toggleCart(){
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('overlay');
+  const isOpen = drawer.classList.contains('open');
+  if(!isOpen) renderDrawer();
+  drawer.classList.toggle('open');
+  overlay.classList.toggle('open');
+  document.body.style.overflow = isOpen ? '' : 'hidden';
+}
+
+/* TOAST */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+renderProducts();
+</script>
+</body>
+</html>
